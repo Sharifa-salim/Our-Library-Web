@@ -918,7 +918,6 @@
       if (sort) params.set('sort', sort);
       if (lang) params.set('languages', lang);
 
-      return `${API_BASE}?${params.toString()}`;
     }
 
     async function fetchBooks(url) {
@@ -2009,7 +2008,7 @@
 
   <script>
     const API_BASE = 'https://gutendex.com/books/';
-    let currentUrl = `${API_BASE}?languages=en`;
+    currentUrl = `${API_BASE}?languages=en`;
     let nextUrl = null;
     let prevUrl = null;
     let shelf = JSON.parse(localStorage.getItem('libra_shelf') || '[]');
