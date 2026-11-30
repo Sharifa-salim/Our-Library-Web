@@ -1,1022 +1,2240 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Libra Digital Library | Scholarly Collections & Digital Reading Room</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Fraunces (Editorial Serif) & Plus Jakarta Sans (Crisp UI Sans) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ['"Fraunces"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-                    },
-                    colors: {
-                        ivory: {
-                            50: '#FDFBF7',
-                            100: '#F7F3EB',
-                            200: '#EFE8D8',
-                            300: '#E2D6BE',
-                        },
-                        forest: {
-                            700: '#244A39',
-                            800: '#1B3B2B',
-                            900: '#12291E',
-                        },
-                        amber: {
-                            500: '#D97706',
-                            600: '#B45309',
-                            700: '#92400E',
-                        }
-                    },
-                    boxShadow: {
-                        'book': '8px 12px 24px -4px rgba(18, 41, 30, 0.16), -2px 0 6px rgba(0, 0, 0, 0.06)',
-                        'card': '0 4px 20px -2px rgba(27, 59, 43, 0.06)',
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Libra Digital Library | Curated Archive & Reading Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #121110;
+      --bg-secondary: #1a1816;
+      --bg-card: #211e1b;
+      --bg-card-hover: #292521;
+      --text-primary: #f5f0e8;
+      --text-secondary: #a89f91;
+      --text-muted: #756d62;
+      --accent: #d96b43;
+      --accent-hover: #e57c56;
+      --border: #302b26;
+      --success: #5c9e76;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(18, 17, 16, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--accent);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.15rem;
+    }
+
+    .brand-text span {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+
+    .brand-text small {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text-primary);
+    }
+
+    .shelf-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      margin-left: 0.35rem;
+    }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.75rem;
+    }
+
+    .nav-search input {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 0.825rem;
+      outline: none;
+      width: 170px;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 3.5rem;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.5vw, 3.75rem);
+      line-height: 1.1;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 em {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.4rem;
+      border-radius: 5px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-secondary);
+      background: var(--bg-secondary);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .stat span {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    /* Featured Spotlight Card */
+    .spotlight-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.75rem;
+    }
+
+    .spotlight-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .status-available {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .spotlight-body {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .featured-cover {
+      width: 135px;
+      min-width: 135px;
+      height: 195px;
+      background: linear-gradient(145deg, #6e2819, #3b140c);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .featured-cover small {
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .featured-cover h4 {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      line-height: 1.25;
+      color: #fff;
+    }
+
+    .spotlight-info .tag {
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .spotlight-info h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin-bottom: 0.35rem;
+    }
+
+    .spotlight-info .meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .spotlight-info p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Catalog Section */
+    .section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      max-width: 460px;
+    }
+
+    /* Search & Filter Controls */
+    .catalog-controls {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .search-input-wrap input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 0.75rem 1rem;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .select-control {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.75rem 1rem;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .pill {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill:hover,
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .results-status {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Books Grid */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .book-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .book-card:hover {
+      transform: translateY(-3px);
+      border-color: #4a423a;
+      background: var(--bg-card-hover);
+    }
+
+    .book-top {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .book-cover {
+      width: 78px;
+      min-width: 78px;
+      height: 112px;
+      border-radius: 4px;
+      object-fit: cover;
+      background: #2e2924;
+      border: 1px solid var(--border);
+    }
+
+    .book-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .book-subject {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.25rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .book-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.3;
+      margin-bottom: 0.3rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .book-author {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .book-downloads {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    .book-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.6rem;
+      font-size: 0.76rem;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .btn-borrowed {
+      background: rgba(92, 158, 118, 0.15);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    /* Events & Reading Room */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 2rem;
+    }
+
+    .event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .event-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .event-item h4 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .event-item p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .hours-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.75rem;
+    }
+
+    .hours-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .hours-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Modal / Reading Shelf */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      place-items: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 1.75rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+    }
+
+    .shelf-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+      gap: 1rem;
+    }
+
+    footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .loader {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-search {
+        display: none;
+      }
+    }
+  </style>
 </head>
-<body class="bg-ivory-50 text-stone-800 font-sans antialiased selection:bg-forest-800 selection:text-ivory-50 flex flex-col min-h-screen">
+<body>
 
-    <!-- Toast Notification Container (Replaces alert/confirm) -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
-
-    <!-- Sticky Header & Navigation -->
-    <header class="sticky top-0 z-40 bg-ivory-50/95 backdrop-blur-md border-b border-ivory-200 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20 gap-4">
-                
-                <!-- Branding -->
-                <a href="#" class="flex items-center gap-3 group shrink-0">
-                    <div class="w-10 h-10 rounded-xl bg-forest-800 text-ivory-50 flex items-center justify-center shadow-sm group-hover:bg-forest-900 transition-colors">
-                        <!-- Custom Book Crest SVG -->
-                        <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                        </svg>
-                    </div>
-                    <div>
-                        <span class="font-serif font-bold text-xl sm:text-2xl text-forest-900 tracking-tight block leading-none">Athenaeum</span>
-                        <span class="text-[11px] uppercase tracking-[0.2em] text-stone-500 font-semibold block mt-0.5">Digital Library</span>
-                    </div>
-                </a>
-
-                <!-- Desktop Navigation Links -->
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-stone-600">
-                    <a href="#catalog-section" class="hover:text-forest-800 transition-colors py-2">Browse Catalog</a>
-                    <button onclick="openDrawer('borrowed')" class="hover:text-forest-800 transition-colors py-2 flex items-center gap-1.5">
-                        <span>My Borrowed Books</span>
-                        <span id="nav-badge-count" class="bg-forest-800 text-ivory-50 text-xs font-bold px-2 py-0.5 rounded-full">1</span>
-                    </button>
-                    <a href="#events-section" class="hover:text-forest-800 transition-colors py-2">Events &amp; Workshops</a>
-                    <a href="#info-section" class="hover:text-forest-800 transition-colors py-2">Library Info</a>
-                </nav>
-
-                <!-- Quick Search Bar & Action Controls -->
-                <div class="flex items-center gap-2.5 sm:gap-3 flex-1 lg:flex-initial justify-end max-w-xs sm:max-w-sm">
-                    <div class="relative w-full hidden sm:block">
-                        <input 
-                            type="text" 
-                            id="header-quick-search" 
-                            placeholder="Quick search catalog..." 
-                            aria-label="Quick search catalog"
-                            class="w-full pl-9 pr-3 py-2 text-sm bg-ivory-100 border border-ivory-300 rounded-xl text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-forest-800/30 focus:border-forest-800 transition-all"
-                        >
-                        <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-                        </svg>
-                    </div>
-
-                    <!-- My Shelf Drawer Button (Mobile & Desktop) -->
-                    <button 
-                        onclick="openDrawer('borrowed')" 
-                        class="lg:hidden relative p-2.5 rounded-xl bg-ivory-100 border border-ivory-300 text-forest-900 hover:bg-ivory-200 transition-colors"
-                        aria-label="Open My Borrowed Books"
-                    >
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 3.75V16.5L12 14.25 7.5 16.5V3.75m9 0H18A2.25 2.25 0 0120.25 6v12A2.25 2.25 0 0118 20.25H6A2.25 2.25 0 013.75 18V6A2.25 2.25 0 016 3.75h1.5m9 0h-9" />
-                        </svg>
-                        <span id="mobile-badge-count" class="absolute -top-1.5 -right-1.5 bg-amber-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">1</span>
-                    </button>
-
-                    <!-- Mobile Menu Toggle -->
-                    <button 
-                        id="mobile-menu-btn" 
-                        onclick="toggleMobileMenu()" 
-                        class="lg:hidden p-2.5 rounded-xl bg-forest-800 text-ivory-50 hover:bg-forest-900 transition-colors"
-                        aria-label="Toggle Menu"
-                    >
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Mobile Dropdown Navigation -->
-            <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-ivory-200 space-y-3">
-                <div class="relative sm:hidden">
-                    <input 
-                        type="text" 
-                        id="mobile-quick-search" 
-                        placeholder="Search title, author, ISBN..." 
-                        class="w-full pl-9 pr-3 py-2.5 text-sm bg-ivory-100 border border-ivory-300 rounded-xl text-stone-800 focus:outline-none focus:border-forest-800"
-                    >
-                    <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-                    </svg>
-                </div>
-                <div class="flex flex-col space-y-1 text-sm font-medium">
-                    <a href="#catalog-section" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-ivory-100 text-stone-700">Browse Catalog</a>
-                    <button onclick="toggleMobileMenu(); openDrawer('borrowed')" class="px-3 py-2.5 rounded-xl hover:bg-ivory-100 text-left text-stone-700 flex items-center justify-between">
-                        <span>My Borrowed Books &amp; Holds</span>
-                        <span id="drawer-menu-count" class="bg-forest-800 text-ivory-50 text-xs px-2 py-0.5 rounded-full">1</span>
-                    </button>
-                    <a href="#events-section" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-ivory-100 text-stone-700">Events &amp; Workshops</a>
-                    <a href="#info-section" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-ivory-100 text-stone-700">Library Info &amp; Hours</a>
-                </div>
-            </div>
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-mark">L</div>
+        <div class="brand-text">
+          <span>Libra</span>
+          <small>Digital Library</small>
         </div>
-    </header>
+      </a>
 
-    <main class="flex-grow">
-        <!-- Hero Section with Featured Book of the Month -->
-        <section class="relative overflow-hidden bg-forest-900 text-ivory-50 border-b border-forest-800">
-            <!-- Subtle Editorial Background Pattern -->
-            <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#F7F3EB 1px, transparent 1px); background-size: 28px 28px;"></div>
-            
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                    
-                    <!-- Left Column: Welcome & Value Proposition -->
-                    <div class="lg:col-span-7 space-y-6">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-800/90 border border-forest-700 text-amber-400 text-xs font-semibold tracking-wider uppercase">
-                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                            <span>Autumn / Winter Curated Archive</span>
-                        </div>
-                        
-                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight text-ivory-50">
-                            A Sanctuary for <span class="text-amber-400 italic font-normal">Curiosity</span> &amp; Quiet Discovery.
-                        </h1>
-                        
-                        <p class="text-ivory-200/90 text-base sm:text-lg max-w-2xl leading-relaxed">
-                            Explore over 45,000 curated volumes spanning foundational computer science, natural philosophy, world literature, and economic history—accessible instantly from your reading desk.
-                        </p>
-                        
-                        <div class="flex flex-wrap items-center gap-4 pt-2">
-                            <a href="#catalog-section" class="px-6 py-3.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm shadow-lg shadow-amber-900/30 transition-all flex items-center gap-2">
-                                <span>Explore the Catalog</span>
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                                </svg>
-                            </a>
-                            <button onclick="openDrawer('borrowed')" class="px-6 py-3.5 rounded-xl bg-forest-800 hover:bg-forest-700 border border-forest-700 text-ivory-50 font-semibold text-sm transition-all">
-                                Open My Reading Shelf
-                            </button>
-                        </div>
+      <nav>
+        <a href="#catalog" class="active">Browse Catalog</a>
+        <a id="open-shelf-nav">My Reading Shelf <span class="shelf-badge" id="shelf-count">0</span></a>
+        <a href="#events">Events &amp; Workshops</a>
+        <a href="#hours">Library Info</a>
+      </nav>
 
-                        <!-- Quick Stats -->
-                        <div class="grid grid-cols-3 gap-6 pt-6 border-t border-forest-800 max-w-lg">
-                            <div>
-                                <div class="font-serif text-2xl sm:text-3xl font-bold text-ivory-50">14 Days</div>
-                                <div class="text-xs text-ivory-300 mt-0.5">Standard Loan Period</div>
-                            </div>
-                            <div>
-                                <div class="font-serif text-2xl sm:text-3xl font-bold text-ivory-50">Zero Fees</div>
-                                <div class="text-xs text-ivory-300 mt-0.5">Open Member Access</div>
-                            </div>
-                            <div>
-                                <div class="font-serif text-2xl sm:text-3xl font-bold text-ivory-50">24 / 7</div>
-                                <div class="text-xs text-ivory-300 mt-0.5">Digital Hold Queue</div>
-                            </div>
-                        </div>
-                    </div>
+      <form class="nav-search" id="nav-search-form">
+        <input type="text" id="nav-search-input" placeholder="Quick Gutenberg search..." aria-label="Quick search" />
+      </form>
+    </div>
+  </header>
 
-                    <!-- Right Column: Featured Book of the Month Spotlight -->
-                    <div class="lg:col-span-5">
-                        <div class="bg-forest-800/70 backdrop-blur-md border border-forest-700/80 rounded-2xl p-6 sm:p-7 shadow-2xl">
-                            <div class="flex items-center justify-between mb-5">
-                                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">★ Book of the Month</span>
-                                <span id="featured-status-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-700/50">Available Now</span>
-                            </div>
-
-                            <div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
-                                <!-- Stylized Book Cover -->
-                                <div class="w-36 sm:w-40 shrink-0 aspect-[2/3] rounded-r-xl rounded-l-sm bg-gradient-to-br from-amber-700 via-amber-800 to-stone-900 p-4 flex flex-col justify-between shadow-book border-l-4 border-amber-400/70 relative overflow-hidden group cursor-pointer" onclick="openBookModal(1)">
-                                    <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-amber-200 via-transparent to-transparent"></div>
-                                    <div class="text-[9px] uppercase tracking-widest text-amber-200/80 font-semibold border-b border-amber-400/30 pb-1.5">Athenaeum Press</div>
-                                    <div class="my-auto">
-                                        <div class="font-serif font-bold text-base leading-snug text-ivory-50">The Architecture of Intelligence</div>
-                                        <div class="w-6 h-0.5 bg-amber-400 my-2"></div>
-                                        <div class="text-[11px] text-ivory-200/90">Dr. Elena Vance</div>
-                                    </div>
-                                    <div class="flex justify-between items-end">
-                                        <svg class="w-5 h-5 text-amber-300/70" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
-                                        </svg>
-                                        <span class="text-[9px] font-mono text-amber-200/70">2025</span>
-                                    </div>
-                                </div>
-
-                                <!-- Book Meta & Action -->
-                                <div class="flex-1 text-center sm:text-left space-y-3">
-                                    <span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-forest-900/80 text-ivory-200">Computer Science &amp; AI</span>
-                                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-ivory-50 leading-snug">The Architecture of Intelligence</h2>
-                                    <p class="text-xs text-ivory-300 font-medium">By Dr. Elena Vance • 412 Pages</p>
-                                    <p class="text-sm text-ivory-200/85 line-clamp-3 leading-relaxed">
-                                        An illuminating synthesis of symbolic reasoning, neural scaling laws, and human-centered cognitive design for the next decade of computing.
-                                    </p>
-                                    <div class="pt-2 flex flex-wrap justify-center sm:justify-start gap-2.5">
-                                        <button onclick="openBookModal(1)" class="px-4 py-2 rounded-xl bg-ivory-50 hover:bg-ivory-200 text-forest-900 font-semibold text-xs transition-colors">
-                                            Inspect Volume
-                                        </button>
-                                        <button id="featured-action-btn" onclick="handleBookAction(1)" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs transition-colors">
-                                            Borrow Now
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Interactive Book Catalog Section -->
-        <section id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-            
-            <!-- Section Header -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Collection Index</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-900 mt-1">Browse the Catalog</h2>
-                </div>
-                <p class="text-sm text-stone-600 max-w-md">
-                    Filter by discipline, search by ISBN or author, and borrow digital editions directly to your reading shelf.
-                </p>
-            </div>
-
-            <!-- Search & Filter Control Panel -->
-            <div class="bg-ivory-100 border border-ivory-200 rounded-2xl p-4 sm:p-6 mb-8 shadow-card space-y-5">
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-                    <!-- Main Search Input -->
-                    <div class="md:col-span-7 relative">
-                        <label for="catalog-search" class="sr-only">Search by title, author, or ISBN</label>
-                        <input 
-                            type="text" 
-                            id="catalog-search" 
-                            placeholder="Search by book title, author name, keyword, or ISBN..." 
-                            class="w-full pl-11 pr-10 py-3 bg-ivory-50 border border-ivory-300 rounded-xl text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-forest-800/30 focus:border-forest-800 transition-all"
-                        >
-                        <svg class="w-5 h-5 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-                        </svg>
-                        <button 
-                            id="clear-search-btn" 
-                            onclick="clearSearch()" 
-                            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-stone-400 hover:text-stone-700 px-1.5 py-0.5 rounded"
-                        >
-                            Clear
-                        </button>
-                    </div>
-
-                    <!-- Availability Filter Dropdown -->
-                    <div class="md:col-span-3">
-                        <label for="availability-filter" class="sr-only">Filter by Availability</label>
-                        <select 
-                            id="availability-filter" 
-                            class="w-full px-4 py-3 bg-ivory-50 border border-ivory-300 rounded-xl text-sm font-medium text-stone-700 focus:outline-none focus:ring-2 focus:ring-forest-800/30 focus:border-forest-800 transition-all cursor-pointer"
-                        >
-                            <option value="All">Status: All Volumes</option>
-                            <option value="Available">Available Now</option>
-                            <option value="Checked Out">Checked Out (Holdable)</option>
-                        </select>
-                    </div>
-
-                    <!-- Sort Selector -->
-                    <div class="md:col-span-2">
-                        <label for="sort-filter" class="sr-only">Sort Books</label>
-                        <select 
-                            id="sort-filter" 
-                            class="w-full px-4 py-3 bg-ivory-50 border border-ivory-300 rounded-xl text-sm font-medium text-stone-700 focus:outline-none focus:ring-2 focus:ring-forest-800/30 focus:border-forest-800 transition-all cursor-pointer"
-                        >
-                            <option value="featured">Sort: Featured</option>
-                            <option value="rating">Highest Rated</option>
-                            <option value="newest">Newest First</option>
-                            <option value="title">Title (A–Z)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Category / Genre Filter Pills -->
-                <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="category-pills">
-                    <button data-category="All" class="category-pill active px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-forest-800 text-ivory-50 shadow-sm">
-                        All Disciplines
-                    </button>
-                    <button data-category="Computer Science & AI" class="category-pill px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-ivory-50 text-stone-700 border border-ivory-300 hover:border-forest-800">
-                        Computer Science &amp; AI
-                    </button>
-                    <button data-category="Science & Technology" class="category-pill px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-ivory-50 text-stone-700 border border-ivory-300 hover:border-forest-800">
-                        Science &amp; Technology
-                    </button>
-                    <button data-category="Fiction & Literature" class="category-pill px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-ivory-50 text-stone-700 border border-ivory-300 hover:border-forest-800">
-                        Fiction &amp; Literature
-                    </button>
-                    <button data-category="Business & Economics" class="category-pill px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-ivory-50 text-stone-700 border border-ivory-300 hover:border-forest-800">
-                        Business &amp; Economics
-                    </button>
-                    <button data-category="History" class="category-pill px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-ivory-50 text-stone-700 border border-ivory-300 hover:border-forest-800">
-                        History
-                    </button>
-                </div>
-            </div>
-
-            <!-- Results Count Bar -->
-            <div class="flex items-center justify-between mb-6 text-sm text-stone-600">
-                <p>Showing <span id="results-count" class="font-bold text-forest-900">0</span> volumes</p>
-                <button onclick="resetAllFilters()" id="reset-filters-link" class="hidden text-amber-700 hover:text-amber-800 font-semibold text-xs underline underline-offset-4">
-                    Reset all filters
-                </button>
-            </div>
-
-            <!-- Book Cards Grid -->
-            <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                <!-- Book cards dynamically injected by JS -->
-            </div>
-
-            <!-- Empty State when no matches found -->
-            <div id="empty-catalog-state" class="hidden text-center py-16 px-4 bg-ivory-100/60 border border-dashed border-ivory-300 rounded-2xl">
-                <div class="w-14 h-14 mx-auto rounded-2xl bg-ivory-200 text-stone-500 flex items-center justify-center mb-4">
-                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                    </svg>
-                </div>
-                <h3 class="font-serif text-xl font-bold text-forest-900">No matching volumes found</h3>
-                <p class="text-sm text-stone-600 max-w-md mx-auto mt-1.5">
-                    We couldn't locate any books matching your current search terms or category filters. Try broadening your query.
-                </p>
-                <button onclick="resetAllFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-900 text-ivory-50 text-xs font-semibold transition-colors">
-                    Restore Full Catalog
-                </button>
-            </div>
-        </section>
-
-        <!-- Upcoming Events & Library Hours Section -->
-        <section id="events-section" class="bg-ivory-100 border-t border-ivory-200 py-16 sm:py-20">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-                    
-                    <!-- Left 8 Cols: Upcoming Workshops & Book Clubs -->
-                    <div class="lg:col-span-8 space-y-6">
-                        <div>
-                            <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Community &amp; Lectures</span>
-                            <h2 class="font-serif text-3xl font-bold text-forest-900 mt-1">Upcoming Events &amp; Workshops</h2>
-                            <p class="text-sm text-stone-600 mt-1">Reserve your seat for evening seminars, archival workshops, and monthly reading circles.</p>
-                        </div>
-
-                        <div id="events-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                            <!-- Events populated via JS -->
-                        </div>
-                    </div>
-
-                    <!-- Right 4 Cols: Library Info & Opening Hours -->
-                    <div id="info-section" class="lg:col-span-4">
-                        <div class="bg-forest-900 text-ivory-50 rounded-2xl p-6 sm:p-8 shadow-xl h-full flex flex-col justify-between space-y-6">
-                            <div class="space-y-5">
-                                <div class="inline-flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-widest">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                    <span>Reading Room Hours</span>
-                                </div>
-                                
-                                <h3 class="font-serif text-2xl font-bold text-ivory-50">Visit the Athenaeum</h3>
-                                
-                                <ul class="space-y-3 text-sm border-y border-forest-800 py-4">
-                                    <li class="flex justify-between items-center">
-                                        <span class="text-ivory-300">Monday – Thursday</span>
-                                        <span class="font-semibold text-ivory-50">08:00 AM – 09:00 PM</span>
-                                    </li>
-                                    <li class="flex justify-between items-center">
-                                        <span class="text-ivory-300">Friday</span>
-                                        <span class="font-semibold text-ivory-50">08:00 AM – 06:00 PM</span>
-                                    </li>
-                                    <li class="flex justify-between items-center">
-                                        <span class="text-ivory-300">Saturday</span>
-                                        <span class="font-semibold text-ivory-50">09:00 AM – 05:00 PM</span>
-                                    </li>
-                                    <li class="flex justify-between items-center">
-                                        <span class="text-ivory-300">Sunday</span>
-                                        <span class="font-semibold text-amber-400">Digital Archive Only</span>
-                                    </li>
-                                </ul>
-
-                                <div class="space-y-2.5 text-sm text-ivory-200">
-                                    <div class="flex items-start gap-3">
-                                        <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                                        </svg>
-                                        <div>
-                                            <p class="font-semibold text-ivory-50">Main Pavilion &amp; Archives</p>
-                                            <p class="text-xs text-ivory-300 mt-0.5">420 Scholars Way, Cultural Quarter</p>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-start gap-3">
-                                        <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-                                        </svg>
-                                        <div>
-                                            <p class="font-semibold text-ivory-50">Reference Desk</p>
-                                            <p class="text-xs text-ivory-300 mt-0.5">desk@athenaeum-library.org</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="pt-4 border-t border-forest-800">
-                                <button onclick="openDrawer('borrowed')" class="w-full py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs tracking-wide uppercase transition-colors">
-                                    Manage My Loans &amp; Holds
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Scholarly Footer -->
-    <footer class="bg-forest-900 text-ivory-300 border-t border-forest-800 py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <div class="flex items-center gap-2.5">
-                <span class="font-serif font-bold text-base text-ivory-50">Athenaeum Digital Library</span>
-                <span class="text-forest-700">|</span>
-                <span>Est. 1894 • Digital Portal</span>
-            </div>
-            <div class="flex items-center gap-6">
-                <a href="#catalog-section" class="hover:text-ivory-50 transition-colors">Catalog</a>
-                <button onclick="openDrawer('borrowed')" class="hover:text-ivory-50 transition-colors">My Shelf</button>
-                <a href="#events-section" class="hover:text-ivory-50 transition-colors">Seminars</a>
-                <a href="#info-section" class="hover:text-ivory-50 transition-colors">Hours</a>
-            </div>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Libra Curated Archive</span>
+      <h1>A Sanctuary for <em>Curiosity</em> &amp; Quiet Discovery.</h1>
+      <p>
+        Explore over 70,000 open-access literary classics, foundational science, philosophy, and world literature—instantly accessible from your reading desk.
+      </p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn btn-primary">Explore the Catalog →</a>
+        <button class="btn btn-outline" id="open-shelf-hero">Open My Reading Shelf</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>70,000+</strong>
+          <span>Gutenberg Volumes</span>
         </div>
-    </footer>
-
-    <!-- ===================================================================== -->
-    <!-- BOOK DETAILS MODAL                                                    -->
-    <!-- ===================================================================== -->
-    <div id="book-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-book-title">
-        <!-- Backdrop -->
-        <div class="fixed inset-0 bg-stone-950/60 backdrop-blur-sm transition-opacity" onclick="closeBookModal()"></div>
-        
-        <!-- Modal Content Card -->
-        <div class="relative bg-ivory-50 border border-ivory-200 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl z-10 p-6 sm:p-8">
-            <button onclick="closeBookModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-ivory-100 hover:bg-ivory-200 text-stone-600 transition-colors" aria-label="Close modal">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
-
-            <div id="book-modal-body">
-                <!-- Populated dynamically via JS -->
-            </div>
+        <div class="stat">
+          <strong>Zero Fees</strong>
+          <span>Open-Access Archive</span>
         </div>
+        <div class="stat">
+          <strong>24 / 7</strong>
+          <span>Instant Digital Reading</span>
+        </div>
+      </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MY BORROWED BOOKS & HOLDS SLIDE-OVER DRAWER                           -->
-    <!-- ===================================================================== -->
-    <div id="shelf-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-        <!-- Backdrop -->
-        <div class="fixed inset-0 bg-stone-950/50 backdrop-blur-xs transition-opacity" onclick="closeDrawer()"></div>
-        
-        <!-- Drawer Panel -->
-        <div class="fixed inset-y-0 right-0 max-w-md w-full bg-ivory-50 border-l border-ivory-200 shadow-2xl z-10 flex flex-col">
-            
-            <!-- Drawer Header -->
-            <div class="p-6 border-b border-ivory-200 bg-ivory-100/80 flex items-center justify-between">
-                <div>
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-amber-700">Member Account</span>
-                    <h2 id="drawer-title" class="font-serif text-2xl font-bold text-forest-900">My Reading Shelf</h2>
-                </div>
-                <button onclick="closeDrawer()" class="p-2 rounded-xl bg-ivory-50 border border-ivory-300 text-stone-600 hover:text-stone-900 transition-colors" aria-label="Close Reading Shelf">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-
-            <!-- Drawer Tabs -->
-            <div class="grid grid-cols-2 border-b border-ivory-200 bg-ivory-50 px-6 pt-3 gap-4">
-                <button id="tab-borrowed" onclick="switchDrawerTab('borrowed')" class="pb-3 text-sm font-semibold border-b-2 border-forest-800 text-forest-900 transition-colors flex items-center justify-center gap-2">
-                    <span>Borrowed</span>
-                    <span id="tab-borrowed-count" class="bg-forest-800 text-ivory-50 text-xs px-2 py-0.5 rounded-full">0</span>
-                </button>
-                <button id="tab-holds" onclick="switchDrawerTab('holds')" class="pb-3 text-sm font-semibold border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition-colors flex items-center justify-center gap-2">
-                    <span>On Hold</span>
-                    <span id="tab-holds-count" class="bg-ivory-200 text-stone-700 text-xs px-2 py-0.5 rounded-full">0</span>
-                </button>
-            </div>
-
-            <!-- Drawer Scrollable Body -->
-            <div id="drawer-content" class="flex-1 overflow-y-auto p-6 space-y-4">
-                <!-- Populated dynamically via JS -->
-            </div>
-
-            <!-- Drawer Footer -->
-            <div class="p-5 border-t border-ivory-200 bg-ivory-100/70 text-xs text-stone-600 flex items-center justify-between">
-                <span>Loan limit: <strong>5 active books</strong></span>
-                <button onclick="closeDrawer()" class="font-semibold text-forest-800 hover:underline">Continue Browsing →</button>
-            </div>
+    <!-- Spotlight Volume -->
+    <div class="spotlight-card">
+      <div class="spotlight-header">
+        <span>Featured Archive Edition</span>
+        <span class="status-available">● Available Now</span>
+      </div>
+      <div class="spotlight-body">
+        <div class="featured-cover">
+          <small>Libra Press</small>
+          <h4>On the Origin of Species</h4>
+          <span>Charles Darwin</span>
         </div>
+        <div class="spotlight-info">
+          <span class="tag">Natural Science &amp; Philosophy</span>
+          <h3>On the Origin of Species</h3>
+          <div class="meta">By Charles Darwin • Project Gutenberg #1228</div>
+          <p>
+            A foundational work of scientific literature introducing the theory of evolutionary biology through natural selection.
+          </p>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <a href="https://www.gutenberg.org/ebooks/1228" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Read Online</a>
+            <button class="btn btn-outline btn-sm" onclick="quickSearch('Charles Darwin')">More by Author</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Catalog Section -->
+  <section class="section" id="catalog">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Live Gutenberg Index</span>
+        <h2>Browse the Digital Catalog</h2>
+      </div>
+      <p>Search titles, authors, or filter across curated academic and literary subjects in real time.</p>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
-    <!-- ===================================================================== -->
-    <script>
-        /**
-         * 1. CURATED LIBRARY CATALOG DATA
-         * Includes realistic metadata, custom SVG cover palettes, ISBNs, and shelf locations.
-         */
-        const initialBooks = [
-            {
-                id: 1,
-                title: "The Architecture of Intelligence",
-                author: "Dr. Elena Vance",
-                category: "Computer Science & AI",
-                year: 2025,
-                pages: 412,
-                isbn: "978-0-262-04891-0",
-                shelf: "CS-402 • North Wing",
-                rating: 4.9,
-                status: "Available",
-                featured: true,
-                coverTheme: { bg: "from-amber-700 via-amber-800 to-stone-900", accent: "border-amber-400", text: "text-amber-200", motif: "cube" },
-                synopsis: "An illuminating synthesis of symbolic reasoning, neural scaling laws, and human-centered cognitive design. Dr. Vance traces how modern computational architectures mirror—and diverge from—classical models of human memory and inference."
-            },
-            {
-                id: 2,
-                title: "Foundations of Distributed Systems",
-                author: "Marcus Chen & Priya Nair",
-                category: "Computer Science & AI",
-                year: 2024,
-                pages: 538,
-                isbn: "978-1-492-08112-4",
-                shelf: "CS-118 • North Wing",
-                rating: 4.8,
-                status: "Available",
-                featured: false,
-                coverTheme: { bg: "from-forest-800 via-forest-900 to-stone-950", accent: "border-emerald-400", text: "text-emerald-200", motif: "nodes" },
-                synopsis: "A rigorous, practical guide to consensus algorithms, fault tolerance, replicated state machines, and planetary-scale storage engines, complete with formal proofs and production case studies."
-            },
-            {
-                id: 3,
-                title: "The Glass Cartographer",
-                author: "Clara Lindqvist",
-                category: "Fiction & Literature",
-                year: 2023,
-                pages: 344,
-                isbn: "978-0-374-28194-2",
-                shelf: "FIC-89 • Atrium Gallery",
-                rating: 4.7,
-                status: "Checked Out",
-                featured: false,
-                coverTheme: { bg: "from-slate-800 via-indigo-950 to-stone-900", accent: "border-sky-300", text: "text-sky-200", motif: "compass" },
-                synopsis: "Set in a windswept Baltic observatory in 1899, a young lensmaker discovers a series of etched glass star-plates that chart coastlines yet to rise from the sea."
-            },
-            {
-                id: 4,
-                title: "Quantum Horizons & Condensed Matter",
-                author: "Prof. Henrik Lindholm",
-                category: "Science & Technology",
-                year: 2025,
-                pages: 480,
-                isbn: "978-0-198-84512-9",
-                shelf: "SCI-310 • East Mezzanine",
-                rating: 4.8,
-                status: "Available",
-                featured: false,
-                coverTheme: { bg: "from-teal-800 via-emerald-950 to-stone-900", accent: "border-teal-300", text: "text-teal-200", motif: "wave" },
-                synopsis: "Exploring topological insulators, room-temperature superconductivity candidates, and quantum metrology with clarity accessible to both graduate researchers and curious scientists."
-            },
-            {
-                id: 5,
-                title: "Capital, Scarcity & The Green Transition",
-                author: "Amara Okafor",
-                category: "Business & Economics",
-                year: 2024,
-                pages: 396,
-                isbn: "978-0-691-23901-7",
-                shelf: "ECO-205 • West Reading Room",
-                rating: 4.9,
-                status: "Checked Out",
-                featured: false,
-                coverTheme: { bg: "from-stone-800 via-amber-950 to-stone-950", accent: "border-amber-500", text: "text-amber-300", motif: "columns" },
-                synopsis: "An empirical examination of sovereign industrial policy, mineral supply chains, and long-horizon capital allocation reshaping global trade in the twenty-first century."
-            },
-            {
-                id: 6,
-                title: "The Silk & Paper Road: Archives of Samarkand",
-                author: "Tariq Al-Mansoor",
-                category: "History",
-                year: 2022,
-                pages: 462,
-                isbn: "978-0-520-38410-1",
-                shelf: "HIS-74 • Rare Vault Annex",
-                rating: 4.9,
-                status: "Available",
-                featured: false,
-                coverTheme: { bg: "from-red-900 via-stone-900 to-stone-950", accent: "border-amber-400", text: "text-amber-200", motif: "arch" },
-                synopsis: "How eighth-century papermaking workshops in Central Asia sparked an unprecedented translation movement connecting Baghdad, Córdoba, and Chang'an."
-            },
-            {
-                id: 7,
-                title: "Botanical Clockwork: Rhythms of Plant Life",
-                author: "Dr. Soren Kierk",
-                category: "Science & Technology",
-                year: 2023,
-                pages: 288,
-                isbn: "978-0-674-98211-5",
-                shelf: "SCI-114 • East Mezzanine",
-                rating: 4.6,
-                status: "Available",
-                featured: false,
-                coverTheme: { bg: "from-emerald-800 via-forest-900 to-stone-900", accent: "border-lime-300", text: "text-lime-200", motif: "leaf" },
-                synopsis: "A richly illustrated study of circadian oscillators, mycorrhizal signaling networks, and how flora measure seasonal light with molecular precision."
-            },
-            {
-                id: 8,
-                title: "Letters from the Meridian",
-                author: "Isabelle Moreau",
-                category: "Fiction & Literature",
-                year: 2024,
-                pages: 312,
-                isbn: "978-0-811-23190-8",
-                shelf: "FIC-42 • Atrium Gallery",
-                rating: 4.7,
-                status: "Available",
-                featured: false,
-                coverTheme: { bg: "from-amber-800 via-stone-800 to-stone-950", accent: "border-orange-300", text: "text-orange-200", motif: "quill" },
-                synopsis: "Told through forty years of correspondence between an archivist in Lyon and an archaeologist in Alexandria, this novel meditates on memory, exile, and translation."
-            },
-            {
-                id: 9,
-                title: "The Institutional Mind",
-                author: "Jonathan Vance-Sterling",
-                category: "Business & Economics",
-                year: 2023,
-                pages: 368,
-                isbn: "978-1-647-82044-1",
-                shelf: "ECO-119 • West Reading Room",
-                rating: 4.5,
-                status: "Available",
-                featured: false,
-                coverTheme: { bg: "from-zinc-800 via-slate-900 to-stone-950", accent: "border-amber-400", text: "text-stone-200", motif: "columns" },
-                synopsis: "Why resilient organizations outlive visionary founders: lessons from centuries-old universities, maritime insurers, and scientific societies."
-            },
-            {
-                id: 10,
-                title: "A History of Quiet Inventions",
-                author: "Nadia Kowalski",
-                category: "History",
-                year: 2025,
-                pages: 330,
-                isbn: "978-0-393-88201-4",
-                shelf: "HIS-210 • Rare Vault Annex",
-                rating: 4.8,
-                status: "Available",
-                featured: false,
-                coverTheme: { bg: "from-stone-700 via-forest-900 to-stone-950", accent: "border-amber-300", text: "text-amber-100", motif: "compass" },
-                synopsis: "From standardized screw threads and library card catalogs to shipping containers, an engaging chronicle of the uncelebrated breakthroughs that built modernity."
-            },
-            {
-                id: 11,
-                title: "Compilers & Formal Grammars",
-                author: "Dr. Kenji Takahashi",
-                category: "Computer Science & AI",
-                year: 2022,
-                pages: 610,
-                isbn: "978-0-201-61622-4",
-                shelf: "CS-209 • North Wing",
-                rating: 4.9,
-                status: "Available",
-                featured: false,
-                coverTheme: { bg: "from-emerald-950 via-stone-900 to-black", accent: "border-emerald-400", text: "text-emerald-300", motif: "nodes" },
-                synopsis: "A modern classic on lexical analysis, type inference systems, intermediate representations, and optimizing code generation for heterogeneous hardware."
-            },
-            {
-                id: 12,
-                title: "The Last Lighthouse of Finisterre",
-                author: "Mateo Silva",
-                category: "Fiction & Literature",
-                year: 2025,
-                pages: 295,
-                isbn: "978-1-555-97841-9",
-                shelf: "FIC-105 • Atrium Gallery",
-                rating: 4.6,
-                status: "Available",
-                featured: false,
-                coverTheme: { bg: "from-cyan-900 via-slate-900 to-stone-950", accent: "border-amber-300", text: "text-cyan-100", motif: "wave" },
-                synopsis: "On the rugged Galician coast, three generations of keepers tend an automated beacon while preserving the oral histories of Atlantic mariners."
-            }
-        ];
+    <div class="catalog-controls">
+      <form class="search-row" id="catalog-search-form">
+        <div class="search-input-wrap">
+          <input type="text" id="search-input" placeholder="Search by title, author, or keyword (e.g., Austen, Physics, Plato)..." />
+          <button type="submit" class="btn btn-primary" style="border-radius: 0;">Search</button>
+        </div>
 
-        /**
-         * 2. UPCOMING WORKSHOPS & EVENTS DATA
-         */
-        const eventsData = [
-            {
-                id: 101,
-                date: "DEC 04",
-                time: "6:00 PM – 7:30 PM",
-                type: "Author Seminar",
-                title: "Designing Interpretable AI Systems",
-                speaker: "With Dr. Elena Vance • Main Lecture Hall",
-                spotsLeft: 14,
-                rsvped: false
-            },
-            {
-                id: 102,
-                date: "DEC 09",
-                time: "5:30 PM – 7:00 PM",
-                type: "Book Club",
-                title: "Athenaeum Evening Reading Circle",
-                speaker: "Discussing 'The Glass Cartographer' • Atrium",
-                spotsLeft: 8,
-                rsvped: true
-            },
-            {
-                id: 103,
-                date: "DEC 14",
-                time: "10:30 AM – 12:30 PM",
-                type: "Hands-On Workshop",
-                title: "Archival Bookbinding & Paper Conservation",
-                speaker: "Led by Master Binder H. Sato • Conservation Lab",
-                spotsLeft: 6,
-                rsvped: false
-            },
-            {
-                id: 104,
-                date: "DEC 18",
-                time: "6:30 PM – 8:00 PM",
-                type: "Symposium",
-                title: "Industrial Policy & Green Macroeconomics",
-                speaker: "Panel with Amara Okafor • West Reading Room",
-                spotsLeft: 22,
-                rsvped: false
-            }
-        ];
+        <select id="sort-select" class="select-control" aria-label="Sort volumes">
+          <option value="popular">Sort: Most Popular</option>
+          <option value="ascending">Sort: Gutenberg ID (Asc)</option>
+          <option value="descending">Sort: Gutenberg ID (Desc)</option>
+        </select>
 
-        /**
-         * 3. APPLICATION STATE
-         * Pre-seeded with 1 borrowed book ("The Glass Cartographer", ID 3) and 1 book on hold ("Capital, Scarcity & The Green Transition", ID 5)
-         * so the user immediately sees realistic live tracking, and can borrow/return/place holds in real time.
-         */
-        let books = JSON.parse(JSON.stringify(initialBooks));
-        let borrowedBooks = [
-            { bookId: 3, dueDate: getFutureDate(11) }
-        ];
-        let holdBooks = [
-            { bookId: 5, queuePosition: 1, estimatedWait: "3 days" }
-        ];
+        <select id="lang-select" class="select-control" aria-label="Language filter">
+          <option value="">Language: All</option>
+          <option value="en" selected>English (EN)</option>
+          <option value="fr">French (FR)</option>
+          <option value="de">German (DE)</option>
+          <option value="es">Spanish (ES)</option>
+        </select>
+      </form>
 
-        let activeCategory = "All";
-        let activeAvailability = "All";
-        let activeSort = "featured";
-        let searchQuery = "";
-        let activeDrawerTab = "borrowed";
+      <div class="filter-pills" id="topic-pills">
+        <button type="button" class="pill active" data-topic="">All Volumes</button>
+        <button type="button" class="pill" data-topic="science">Science &amp; Technology</button>
+        <button type="button" class="pill" data-topic="fiction">Fiction &amp; Literature</button>
+        <button type="button" class="pill" data-topic="philosophy">Philosophy</button>
+        <button type="button" class="pill" data-topic="history">History</button>
+        <button type="button" class="pill" data-topic="poetry">Poetry &amp; Drama</button>
+      </div>
+    </div>
 
-        // Helper: Calculate formatted future due date
-        function getFutureDate(daysFromNow) {
-            const date = new Date();
-            date.setDate(date.getDate() + daysFromNow);
-            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-        }
+    <div class="results-status">
+      <span id="results-info">Connecting to archive...</span>
+      <button type="button" class="btn btn-outline btn-sm" id="reset-filters">Reset Filters</button>
+    </div>
 
-        // Helper: Generate clean inline SVG motif for stylized book covers
-        function getCoverMotifSVG(motif, colorClass) {
-            const icons = {
-                cube: `<path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />`,
-                nodes: `<path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />`,
-                compass: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0v-2.25m0-13.5V3m9 9h-2.25M5.25 12H3m12.364-3.364l-2.121 4.95-4.95 2.121 2.121-4.95 4.95-2.121z" />`,
-                wave: `<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />`,
-                columns: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" />`,
-                arch: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-4.97 0-9 4.03-9 9v9h18v-9c0-4.97-4.03-9-9-9zm0 4.5a4.5 4.5 0 014.5 4.5v9h-9v-9A4.5 4.5 0 0112 7.5z" />`,
-                leaf: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-4.5 0-7.5-3.358-7.5-7.5 0-4.142 3-7.5 7.5-7.5s7.5 3.358 7.5 7.5c0 4.142-3 7.5-7.5 7.5z" />`,
-                quill: `<path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />`
-            };
-            return `<svg class="w-5 h-5 ${colorClass} opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">${icons[motif] || icons.cube}</svg>`;
-        }
+    <div class="books-grid" id="books-grid">
+      <div class="loader">Loading curated volumes...</div>
+    </div>
 
-        /**
-         * 4. RENDER BOOK CATALOG
-         */
-        function renderCatalog() {
-            const grid = document.getElementById('catalog-grid');
-            const emptyState = document.getElementById('empty-catalog-state');
-            const countEl = document.getElementById('results-count');
-            const resetLink = document.getElementById('reset-filters-link');
+    <div class="pagination">
+      <button class="btn btn-outline" id="prev-page" disabled>← Previous Page</button>
+      <button class="btn btn-outline" id="next-page" disabled>Next Page →</button>
+    </div>
+  </section>
 
-            // Filter logic
-            let filtered = books.filter(book => {
-                const matchesCategory = activeCategory === "All" || book.category === activeCategory;
-                const matchesAvailability = activeAvailability === "All" || book.status === activeAvailability;
-                const q = searchQuery.trim().toLowerCase();
-                const matchesSearch = !q || 
-                    book.title.toLowerCase().includes(q) ||
-                    book.author.toLowerCase().includes(q) ||
-                    book.isbn.toLowerCase().includes(q) ||
-                    book.category.toLowerCase().includes(q) ||
-                    book.synopsis.toLowerCase().includes(q);
-                return matchesCategory && matchesAvailability && matchesSearch;
-            });
+  <!-- Events & Reading Hours -->
+  <section class="section" id="events">
+    <div class="info-grid">
+      <div>
+        <span class="eyebrow">Academic Programming</span>
+        <h2 style="font-family: var(--font-serif); font-size: 1.85rem; margin-bottom: 1.25rem;">Events &amp; Workshops</h2>
+        <div class="event-list">
+          <div class="event-item">
+            <div>
+              <h4>Digital Archiving &amp; Open Text Preservation</h4>
+              <p>Thursday • 4:00 PM EAT • Main Reading Hall &amp; Virtual Stream</p>
+            </div>
+            <button class="btn btn-outline btn-sm rsvp-btn" onclick="toggleRsvp(this)">RSVP Seat</button>
+          </div>
+          <div class="event-item">
+            <div>
+              <h4>Evening Seminar: Early Modern Natural Philosophy</h4>
+              <p>Saturday • 11:00 AM EAT • Seminar Room B</p>
+            </div>
+            <button class="btn btn-outline btn-sm rsvp-btn" onclick="toggleRsvp(this)">RSVP Seat</button>
+          </div>
+        </div>
+      </div>
 
-            // Sort logic
-            if (activeSort === "rating") {
-                filtered.sort((a, b) => b.rating - a.rating);
-            } else if (activeSort === "newest") {
-                filtered.sort((a, b) => b.year - a.year);
-            } else if (activeSort === "title") {
-                filtered.sort((a, b) => a.title.localeCompare(b.title));
-            }
+      <div class="hours-card" id="hours">
+        <span class="eyebrow">Reading Room Hours</span>
+        <h3>Visit Libra</h3>
+        <div class="hours-row"><span>Monday – Thursday</span><span>08:00 AM – 09:00 PM</span></div>
+        <div class="hours-row"><span>Friday</span><span>08:00 AM – 06:00 PM</span></div>
+        <div class="hours-row"><span>Saturday</span><span>09:00 AM – 05:00 PM</span></div>
+        <div class="hours-row"><span>Sunday</span><span style="color: var(--accent);">Digital Archive 24/7</span></div>
+      </div>
+    </div>
+  </section>
 
-            countEl.textContent = filtered.length;
+  <!-- Reading Shelf Modal -->
+  <div class="modal-backdrop" id="shelf-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>My Reading Shelf</h3>
+        <button class="btn btn-outline btn-sm" id="close-shelf">Close ✕</button>
+      </div>
+      <div id="shelf-items"></div>
+    </div>
+  </div>
 
-            // Show reset filters link if any filter is active
-            if (activeCategory !== "All" || activeAvailability !== "All" || searchQuery.trim() !== "") {
-                resetLink.classList.remove('hidden');
-            } else {
-                resetLink.classList.add('hidden');
-            }
+  <!-- Footer -->
+  <footer>
+    <div>©️ 2026 Libra Digital Library. Open-access bibliographic records.</div>
+    <div>Curated Editorial Interface</div>
+  </footer>
 
-            if (filtered.length === 0) {
-                grid.innerHTML = "";
-                emptyState.classList.remove('hidden');
-                return;
-            }
+  <script>
+    const API_BASE = 'https://gutendex.com/books/';
+    let currentUrl = `${API_BASE}?languages=en`;
+    let nextUrl = null;
+    let prevUrl = null;
+    let shelf = JSON.parse(localStorage.getItem('libra_shelf') || '[]');
 
-            emptyState.classList.add('hidden');
+    const booksGrid = document.getElementById('books-grid');
+    const resultsInfo = document.getElementById('results-info');
+    const prevBtn = document.getElementById('prev-page');
+    const nextBtn = document.getElementById('next-page');
+    const searchInput = document.getElementById('search-input');
+    const sortSelect = document.getElementById('sort-select');
+    const langSelect = document.getElementById('lang-select');
+    const shelfCount = document.getElementById('shelf-count');
+    const shelfModal = document.getElementById('shelf-modal');
+    const shelfItems = document.getElementById('shelf-items');
 
-            grid.innerHTML = filtered.map(book => {
-                const isBorrowedByMe = borrowedBooks.some(b => b.bookId === book.id);
-                const isOnHoldByMe = holdBooks.some(h => h.bookId === book.id);
-                const isAvailable = book.status === "Available";
+    function buildQueryUrl() {
+      const params = new URLSearchParams();
+      const query = searchInput.value.trim();
+      const activePill = document.querySelector('#topic-pills .pill.active');
+      const topic = activePill ? activePill.dataset.topic : '';
+      const sort = sortSelect.value;
+      const lang = langSelect.value;
 
-                let statusBadge = isAvailable
-                    ? `<span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Available</span>`
-                    : `<span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>Checked Out</span>`;
+      if (query) params.set('search', query);
+      if (topic) params.set('topic', topic);
+      if (sort) params.set('sort', sort);
+      if (lang) params.set('languages', lang);
 
-                if (isBorrowedByMe) {
-                    statusBadge = `<span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-forest-800 text-ivory-50">On Your Shelf</span>`;
-                } else if (isOnHoldByMe) {
-                    statusBadge = `<span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-600 text-white">Hold Placed</span>`;
-                }
+      return `${API_BASE}?${params.toString()}`;
+    }
 
-                return `
-                    <article class="group bg-ivory-100/70 hover:bg-white border border-ivory-200 hover:border-ivory-300 rounded-2xl p-5 shadow-card hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-                        <div>
-                            <!-- Top Status & Rating Row -->
-                            <div class="flex items-center justify-between gap-2 mb-4">
-                                ${statusBadge}
-                                <div class="flex items-center gap-1 text-xs font-bold text-stone-700">
-                                    <span class="text-amber-500">★</span>
-                                    <span>${book.rating.toFixed(1)}</span>
-                                </div>
-                            </div>
+    async function fetchBooks(url) {
+      booksGrid.innerHTML = '<div class="loader">Querying digital catalog...</div>';
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
 
-                            <!-- Stylized Book Cover Artwork -->
-                            <div onclick="openBookModal(${book.id})" class="cursor-pointer mx-auto w-36 aspect-[2/3] rounded-r-xl rounded-l-sm bg-gradient-to-br ${book.coverTheme.bg} p-3.5 flex flex-col justify-between shadow-book border-l-4 ${book.coverTheme.accent} mb-5 group-hover:-translate-y-1 transition-transform duration-300 relative overflow-hidden">
-                                <div class="text-[8px] uppercase tracking-widest ${book.coverTheme.text} opacity-75 font-semibold border-b border-white/15 pb-1">Athenaeum</div>
-                                <div class="my-auto">
-                                    <h4 class="font-serif font-bold text-sm leading-snug text-ivory-50 line-clamp-3">${book.title}</h4>
-                                    <div class="w-5 h-0.5 bg-amber-400/80 my-1.5"></div>
-                                    <p class="text-[10px] text-ivory-200/90 line-clamp-1">${book.author}</p>
-                                </div>
-                                <div class="flex items-center justify-between">
-                                    ${getCoverMotifSVG(book.coverTheme.motif, book.coverTheme.text)}
-                                    <span class="text-[9px] font-mono text-ivory-200/70">${book.year}</span>
-                                </div>
-                            </div>
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Network response failed');
+        const data = await response.json();
 
-                            <!-- Book Details -->
-                            <div class="space-y-1.5">
-                                <span class="text-[11px] font-semibold text-amber-800 tracking-wide">${book.category}</span>
-                                <h3 onclick="openBookModal(${book.id})" class="font-serif text-lg font-bold text-forest-900 group-hover:text-amber-800 transition-colors leading-snug cursor-pointer line-clamp-2">
-                                    ${book.title}
-                                </h3>
-                                <p class="text-xs text-stone-600 font-medium">By ${book.author}</p>
-                            </div>
-                        </div>
+        nextUrl = data.next;
+        prevUrl = data.previous;
+        prevBtn.disabled = !prevUrl;
+        nextBtn.disabled = !nextUrl;
 
-                        <!-- Card Actions -->
-                        <div class="pt-5 mt-4 border-t border-ivory-200/80 flex items-center gap-2">
-                            <button onclick="openBookModal(${book.id})" class="flex-1 py-2.5 px-3 rounded-xl bg-ivory-200/80 hover:bg-ivory-200 text-forest-900 font-semibold text-xs transition-colors">
-                                View Details
-                            </button>
-                            ${renderQuickCardButton(book, isBorrowedByMe, isOnHoldByMe, isAvailable)}
-                        </div>
-                    </article>
-                `;
-            }).join('');
+        resultsInfo.textContent = `Showing ${data.results.length} of ${data.count.toLocaleString()} volumes`;
+        renderBooks(data.results);
+      } catch (err) {
+        resultsInfo.textContent = 'Unable to load live catalog.';
+        booksGrid.innerHTML = '<div class="loader">Could not connect to catalog server.</div>';
+      }
+    }
 
-            updateFeaturedSpotlight();
-        }
+    function renderBooks(books) {
+      if (!books.length) {
+        booksGrid.innerHTML = '<div class="loader">No volumes matched your search criteria. Try a broader term.</div>';
+        return;
+      }
 
-        function renderQuickCardButton(book, isBorrowedByMe, isOnHoldByMe, isAvailable) {
-            if (isBorrowedByMe) {
-                return `<button onclick="openDrawer('borrowed')" class="py-2.5 px-3.5 rounded-xl bg-forest-800 text-ivory-50 font-semibold text-xs hover:bg-forest-900 transition-colors">Read</button>`;
-            }
-            if (isOnHoldByMe) {
-                return `<button onclick="openDrawer('holds')" class="py-2.5 px-3.5 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 font-semibold text-xs hover:bg-amber-200 transition-colors">In Queue</button>`;
-            }
-            if (isAvailable) {
-                return `<button onclick="handleBookAction(${book.id})" class="py-2.5 px-3.5 rounded-xl bg-forest-800 hover:bg-forest-900 text-ivory-50 font-semibold text-xs transition-colors">Borrow</button>`;
-            }
-            return `<button onclick="handleBookAction(${book.id})" class="py-2.5 px-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition-colors">Hold</button>`;
-        }
+      booksGrid.innerHTML = books.map(book => {
+        const author = book.authors && book.authors.length
+          ? book.authors.map(a => a.name).join(', ')
+          : 'Unknown Author';
+        const subject = (book.subjects && book.subjects[0]) || 'General Archive';
+        const cover = book.formats['image/jpeg'] || '';
+        const readUrl = book.formats['text/html'] || `https://www.gutenberg.org/ebooks/${book.id}`;
+        const isSaved = shelf.some(item => item.id === book.id);
 
-        /**
-         * Sync Featured Book of the Month status in the Hero section
-         */
-        function updateFeaturedSpotlight() {
-            const featuredBook = books.find(b => b.id === 1);
-            if (!featuredBook) return;
+        return `
+          <article class="book-card">
+            <div class="book-top">
+              ${cover
+                ? `<img src="${cover}" alt="${escapeHtml(book.title)}" class="book-cover" loading="lazy" />`
+                : `<div class="book-cover" style="display:grid;place-items:center;font-family:var(--font-serif);color:var(--accent);font-size:1.4rem;">L</div>`
+              }
+              <div class="book-meta">
+                <span class="book-subject">${escapeHtml(subject)}</span>
+                <h3 class="book-title" title="${escapeHtml(book.title)}">${escapeHtml(book.title)}</h3>
+                <div class="book-author">${escapeHtml(author)}</div>
+                <div class="book-downloads">${book.download_count.toLocaleString()} downloads • #${book.id}</div>
+              </div>
+            </div>
+            <div class="book-actions">
+              <a href="${readUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Read Online</a>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm ${isSaved ? 'btn-borrowed' : ''}"
+                onclick='toggleShelf(${JSON.stringify({ id: book.id, title: book.title, author, readUrl }).replace(/'/g, "&#39;")})'>
+                ${isSaved ? '✓ On Shelf' : '+ Add to Shelf'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
 
-            const pill = document.getElementById('featured-status-pill');
-            const btn = document.getElementById('featured-action-btn');
-            const isBorrowed = borrowedBooks.some(b => b.bookId === 1);
+    function toggleShelf(book) {
+      const exists = shelf.findIndex(item => item.id === book.id);
+      if (exists > -1) {
+        shelf.splice(exists, 1);
+      } else {
+        shelf.push(book);
+      }
+      localStorage.setItem('libra_shelf', JSON.stringify(shelf));
+      updateShelfUI();
+      fetchBooks(currentUrl);
+    }
 
-            if (isBorrowed) {
-                pill.textContent = "On Your Shelf";
-                pill.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40";
-                btn.textContent = "Open Shelf";
-                btn.onclick = () => openDrawer('borrowed');
-            } else {
-                pill.textContent = "Available Now";
-                pill.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-700/50";
-                btn.textContent = "Borrow Now";
-                btn.onclick = () => handleBookAction(1);
-            }
-        }
+    function updateShelfUI() {
+      shelfCount.textContent = shelf.length;
+      if (!shelf.length) {
+        shelfItems.innerHTML = '<p style="color: var(--text-secondary); font-size: 0.9rem;">Your reading shelf is empty. Add volumes from the catalog to save them here.</p>';
+        return;
+      }
 
-        /**
-         * 5. BOOK DETAILS MODAL
-         */
-        function openBookModal(bookId) {
-            const book = books.find(b => b.id === bookId);
-            if (!book) return;
+      shelfItems.innerHTML = shelf.map(item => `
+        <div class="shelf-item">
+          <div>
+            <strong style="font-family: var(--font-serif); display: block;">${escapeHtml(item.title)}</strong>
+            <span style="font-size: 0.8rem; color: var(--text-secondary);">${escapeHtml(item.author)}</span>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <a href="${item.readUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Read</a>
+            <button class="btn btn-outline btn-sm" onclick="removeFromShelf(${item.id})">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
 
-            const isBorrowedByMe = borrowedBooks.some(b => b.bookId === book.id);
-            const isOnHoldByMe = holdBooks.some(h => h.bookId === book.id);
-            const isAvailable = book.status === "Available";
+    function removeFromShelf(id) {
+      shelf = shelf.filter(item => item.id !== id);
+      localStorage.setItem('libra_shelf', JSON.stringify(shelf));
+      updateShelfUI();
+      fetchBooks(currentUrl);
+    }
 
-            let actionButtonHTML = "";
-            if (isBorrowedByMe) {
-                actionButtonHTML = `
-                    <button onclick="closeBookModal(); openDrawer('borrowed')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-forest-800 hover:bg-forest-900 text-ivory-50 font-semibold text-sm transition-colors">
-                        Manage on My Shelf
-                    </button>
-                `;
-            } else if (isOnHoldByMe) {
-                actionButtonHTML = `
-                    <button onclick="cancelHold(${book.id}); closeBookModal();" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold text-sm transition-colors">
-                        Cancel Hold Request
-                    </button>
-                `;
-            } else if (isAvailable) {
-                actionButtonHTML = `
-                    <button onclick="handleBookAction(${book.id}); closeBookModal();" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-forest-800 hover:bg-forest-900 text-ivory-50 font-semibold text-sm shadow-md transition-colors">
-                        Borrow Book (14-Day Loan)
-                    </button>
-                `;
-            } else {
-                actionButtonHTML = `
-                    <button onclick="handleBookAction(${book.id}); closeBookModal();" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm shadow-md transition-colors">
-                        Place Hold (Join Queue)
-                    </button>
-                `;
-            }
+    function quickSearch(term) {
+      searchInput.value = term;
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+      currentUrl = buildQueryUrl();
+      fetchBooks(currentUrl);
+    }
 
-            const modalBody = document.getElementById('book-modal-body');
-            modalBody.innerHTML = `
-                <div class="flex flex-col sm:flex-row gap-7 items-center sm:items-start">
-                    <!-- Large Stylized Cover -->
-                    <div class="w-40 sm:w-44 shrink-0 aspect-[2/3] rounded-r-xl rounded-l-sm bg-gradient-to-br ${book.coverTheme.bg} p-4 flex flex-col justify-between shadow-book border-l-4 ${book.coverTheme.accent}">
-                        <div class="text-[9px] uppercase tracking-widest ${book.coverTheme.text} opacity-80 font-semibold border-b border-white/20 pb-1.5">Athenaeum Press</div>
-                        <div class="my-auto">
-                            <div class="font-serif font-bold text-base leading-snug text-ivory-50">${book.title}</div>
-                          
+    function toggleRsvp(btn) {
+      const reserved = btn.classList.toggle('btn-borrowed');
+      btn.textContent = reserved ? '✓ Seat Reserved' : 'RSVP Seat';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Event Listeners
+    document.getElementById('catalog-search-form').addEventListener('submit', e => {
+      e.preventDefault();
+      currentUrl = buildQueryUrl();
+      fetchBooks(currentUrl);
+    });
+
+    document.getElementById('nav-search-form').addEventListener('submit', e => {
+      e.preventDefault();
+      quickSearch(document.getElementById('nav-search-input').value);
+    });
+
+    document.querySelectorAll('#topic-pills .pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#topic-pills .pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        currentUrl = buildQueryUrl();
+        fetchBooks(currentUrl);
+      });
+    });
+
+    sortSelect.addEventListener('change', () => {
+      currentUrl = buildQueryUrl();
+      fetchBooks(currentUrl);
+    });
+
+    langSelect.addEventListener('change', () => {
+      currentUrl = buildQueryUrl();
+      fetchBooks(currentUrl);
+    });
+
+    document.getElementById('reset-filters').addEventListener('click', () => {
+      searchInput.value = '';
+      sortSelect.value = 'popular';
+      langSelect.value = 'en';
+      document.querySelectorAll('#topic-pills .pill').forEach(p => p.classList.remove('active'));
+      document.querySelector('#topic-pills .pill[data-topic=""]').classList.add('active');
+      currentUrl = buildQueryUrl();
+      fetchBooks(currentUrl);
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (prevUrl) {
+        currentUrl = prevUrl;
+        fetchBooks(currentUrl);
+        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (nextUrl) {
+        currentUrl = nextUrl;
+        fetchBooks(currentUrl);
+        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('open-shelf-nav').addEventListener('click', () => shelfModal.classList.add('open'));
+    document.getElementById('open-shelf-hero').addEventListener('click', () => shelfModal.classList.add('open'));
+    document.getElementById('close-shelf').addEventListener('click', () => shelfModal.classList.remove('open'));
+    shelfModal.addEventListener('click', e => {
+      if (e.target === shelfModal) shelfModal.classList.remove('open');
+    });
+
+    // Initialize
+    updateShelfUI();
+    fetchBooks(currentUrl);
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Libra Digital Library | Curated Archive & Reading Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #121110;
+      --bg-secondary: #1a1816;
+      --bg-card: #211e1b;
+      --bg-card-hover: #292521;
+      --text-primary: #f5f0e8;
+      --text-secondary: #a89f91;
+      --text-muted: #756d62;
+      --accent: #d96b43;
+      --accent-hover: #e57c56;
+      --border: #302b26;
+      --success: #5c9e76;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(18, 17, 16, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--accent);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.15rem;
+    }
+
+    .brand-text span {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+
+    .brand-text small {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text-primary);
+    }
+
+    .shelf-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      margin-left: 0.35rem;
+    }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.75rem;
+    }
+
+    .nav-search input {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 0.825rem;
+      outline: none;
+      width: 170px;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 3.5rem;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.5vw, 3.75rem);
+      line-height: 1.1;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 em {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.4rem;
+      border-radius: 5px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-secondary);
+      background: var(--bg-secondary);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .stat span {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    /* Featured Spotlight Card */
+    .spotlight-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.75rem;
+    }
+
+    .spotlight-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .status-available {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .spotlight-body {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .featured-cover {
+      width: 135px;
+      min-width: 135px;
+      height: 195px;
+      background: linear-gradient(145deg, #6e2819, #3b140c);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .featured-cover small {
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .featured-cover h4 {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      line-height: 1.25;
+      color: #fff;
+    }
+
+    .spotlight-info .tag {
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .spotlight-info h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin-bottom: 0.35rem;
+    }
+
+    .spotlight-info .meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .spotlight-info p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Catalog Section */
+    .section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      max-width: 460px;
+    }
+
+    /* Search & Filter Controls */
+    .catalog-controls {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .search-input-wrap input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 0.75rem 1rem;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .select-control {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.75rem 1rem;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .pill {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill:hover,
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .results-status {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Books Grid */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .book-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .book-card:hover {
+      transform: translateY(-3px);
+      border-color: #4a423a;
+      background: var(--bg-card-hover);
+    }
+
+    .book-top {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .book-cover {
+      width: 78px;
+      min-width: 78px;
+      height: 112px;
+      border-radius: 4px;
+      object-fit: cover;
+      background: #2e2924;
+      border: 1px solid var(--border);
+    }
+
+    .book-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .book-subject {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.25rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .book-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.3;
+      margin-bottom: 0.3rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .book-author {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .book-downloads {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    .book-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.6rem;
+      font-size: 0.76rem;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .btn-borrowed {
+      background: rgba(92, 158, 118, 0.15);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    /* Events & Reading Room */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 2rem;
+    }
+
+    .event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .event-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .event-item h4 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .event-item p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .hours-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.75rem;
+    }
+
+    .hours-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .hours-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Modal / Reading Shelf */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      place-items: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 1.75rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+    }
+
+    .shelf-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+      gap: 1rem;
+    }
+
+    footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .loader {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-search {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-mark">L</div>
+        <div class="brand-text">
+          <span>Libra</span>
+          <small>Digital Library</small>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#catalog" class="active">Browse Catalog</a>
+        <a id="open-shelf-nav">My Reading Shelf <span class="shelf-badge" id="shelf-count">0</span></a>
+        <a href="#events">Events &amp; Workshops</a>
+        <a href="#hours">Library Info</a>
+      </nav>
+
+      <form class="nav-search" id="nav-search-form">
+        <input type="text" id="nav-search-input" placeholder="Quick Gutenberg search..." aria-label="Quick search" />
+      </form>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Libra Curated Archive</span>
+      <h1>A Sanctuary for <em>Curiosity</em> &amp; Quiet Discovery.</h1>
+      <p>
+        Explore over 70,000 open-access literary classics, foundational science, philosophy, and world literature—instantly accessible from your reading desk.
+      </p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn btn-primary">Explore the Catalog →</a>
+        <button class="btn btn-outline" id="open-shelf-hero">Open My Reading Shelf</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>70,000+</strong>
+          <span>Gutenberg Volumes</span>
+        </div>
+        <div class="stat">
+          <strong>Zero Fees</strong>
+          <span>Open-Access Archive</span>
+        </div>
+        <div class="stat">
+          <strong>24 / 7</strong>
+          <span>Instant Digital Reading</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spotlight Volume -->
+    <div class="spotlight-card">
+      <div class="spotlight-header">
+        <span>Featured Archive Edition</span>
+        <span class="status-available">● Available Now</span>
+      </div>
+      <div class="spotlight-body">
+        <div class="featured-cover">
+          <small>Libra Press</small>
+          <h4>On the Origin of Species</h4>
+          <span>Charles Darwin</span>
+        </div>
+        <div class="spotlight-info">
+          <span class="tag">Natural Science &amp; Philosophy</span>
+          <h3>On the Origin of Species</h3>
+          <div class="meta">By Charles Darwin • Project Gutenberg #1228</div>
+          <p>
+            A foundational work of scientific literature introducing the theory of evolutionary biology through natural selection.
+          </p>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <a href="https://www.gutenberg.org/ebooks/1228" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Read Online</a>
+            <button class="btn btn-outline btn-sm" onclick="quickSearch('Charles Darwin')">More by Author</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Catalog Section -->
+  <section class="section" id="catalog">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Live Gutenberg Index</span>
+        <h2>Browse the Digital Catalog</h2>
+      </div>
+      <p>Search titles, authors, or filter across curated academic and literary subjects in real time.</p>
+    </div>
+
+    <div class="catalog-controls">
+      <form class="search-row" id="catalog-search-form">
+        <div class="search-input-wrap">
+          <input type="text" id="search-input" placeholder="Search by title, author, or keyword (e.g., Austen, Physics, Plato)..." />
+          <button type="submit" class="btn btn-primary" style="border-radius: 0;">Search</button>
+        </div>
+
+        <select id="sort-select" class="select-control" aria-label="Sort volumes">
+          <option value="popular">Sort: Most Popular</option>
+          <option value="ascending">Sort: Gutenberg ID (Asc)</option>
+          <option value="descending">Sort: Gutenberg ID (Desc)</option>
+        </select>
+
+        <select id="lang-select" class="select-control" aria-label="Language filter">
+          <option value="">Language: All</option>
+          <option value="en" selected>English (EN)</option>
+          <option value="fr">French (FR)</option>
+          <option value="de">German (DE)</option>
+          <option value="es">Spanish (ES)</option>
+        </select>
+      </form>
+
+      <div class="filter-pills" id="topic-pills">
+        <button type="button" class="pill active" data-topic="">All Volumes</button>
+        <button type="button" class="pill" data-topic="science">Science &amp; Technology</button>
+        <button type="button" class="pill" data-topic="fiction">Fiction &amp; Literature</button>
+        <button type="button" class="pill" data-topic="philosophy">Philosophy</button>
+        <button type="button" class="pill" data-topic="history">History</button>
+        <button type="button" class="pill" data-topic="poetry">Poetry &amp; Drama</button>
+      </div>
+    </div>
+
+    <div class="results-status">
+      <span id="results-info">Connecting to archive...</span>
+      <button type="button" class="btn btn-outline btn-sm" id="reset-filters">Reset Filters</button>
+    </div>
+
+    <div class="books-grid" id="books-grid">
+      <div class="loader">Loading curated volumes...</div>
+    </div>
+
+    <div class="pagination">
+      <button class="btn btn-outline" id="prev-page" disabled>← Previous Page</button>
+      <button class="btn btn-outline" id="next-page" disabled>Next Page →</button>
+    </div>
+  </section>
+
+  <!-- Events & Reading Hours -->
+  <section class="section" id="events">
+    <div class="info-grid">
+      <div>
+        <span class="eyebrow">Academic Programming</span>
+        <h2 style="font-family: var(--font-serif); font-size: 1.85rem; margin-bottom: 1.25rem;">Events &amp; Workshops</h2>
+        <div class="event-list">
+          <div class="event-item">
+            <div>
+              <h4>Digital Archiving &amp; Open Text Preservation</h4>
+              <p>Thursday • 4:00 PM EAT • Main Reading Hall &amp; Virtual Stream</p>
+            </div>
+            <button class="btn btn-outline btn-sm rsvp-btn" onclick="toggleRsvp(this)">RSVP Seat</button>
+          </div>
+          <div class="event-item">
+            <div>
+              <h4>Evening Seminar: Early Modern Natural Philosophy</h4>
+              <p>Saturday • 11:00 AM EAT • Seminar Room B</p>
+            </div>
+            <button class="btn btn-outline btn-sm rsvp-btn" onclick="toggleRsvp(this)">RSVP Seat</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hours-card" id="hours">
+        <span class="eyebrow">Reading Room Hours</span>
+        <h3>Visit Libra</h3>
+        <div class="hours-row"><span>Monday – Thursday</span><span>08:00 AM – 09:00 PM</span></div>
+        <div class="hours-row"><span>Friday</span><span>08:00 AM – 06:00 PM</span></div>
+        <div class="hours-row"><span>Saturday</span><span>09:00 AM – 05:00 PM</span></div>
+        <div class="hours-row"><span>Sunday</span><span style="color: var(--accent);">Digital Archive 24/7</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reading Shelf Modal -->
+  <div class="modal-backdrop" id="shelf-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>My Reading Shelf</h3>
+        <button class="btn btn-outline btn-sm" id="close-shelf">Close ✕</button>
+      </div>
+      <div id="shelf-items"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div>©️ 2026 Libra Digital Library. Open-access bibliographic records.</div>
+    <div>Curated Editorial Interface</div>
+  </footer>
+
+  <script>
+    const API_BASE = 'https://gutendex.com/books/';
+    let currentUrl = `${API_BASE}?languages=en`;
+    let nextUrl = null;
+    let prevUrl = null;
+    let shelf = JSON.parse(localStorage.getItem('libra_shelf') || '[]');
+
+    const booksGrid = document.getElementById('books-grid');
+    const resultsInfo = document.getElementById('results-info');
+    const prevBtn = document.getElementById('prev-page');
+    const nextBtn = document.getElementById('next-page');
+    const searchInput = document.getElementById('search-input');
+    const sortSelect = document.getElementById('sort-select');
+    const langSelect = document.getElementById('lang-select');
+    const shelfCount = document.getElementById('shelf-count');
+    const shelfModal = document.getElementById('shelf-modal');
+    const shelfItems = document.getElementById('shelf-items');
+
+    function buildQueryUrl() {
+      const params = new URLSearchParams();
+      const query = searchInput.value.trim();
+      const activePill = document.querySelector('#topic-pills .pill.active');
+      const topic = activePill ? activePill.dataset.topic : '';
+      const sort = sortSelect.value;
+      const lang = langSelect.value;
+
+      if (query) params.set('search', query);
+      if (topic) params.set('topic', topic);
+      if (sort) params.set('sort', sort);
+      if (lang) params.set('languages', lang);
+
+      return `${API_BASE}?${params.toString()}`;
+    }
+
+    async function fetchBooks(url) {
+      booksGrid.innerHTML = '<div class="loader">Querying digital catalog...</div>';
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
+
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Network response failed');
+        const data = await response.json();
+
+        nextUrl = data.next;
+        prevUrl = data.previous;
+        prevBtn.disabled = !prevUrl;
+        nextBtn.disabled = !nextUrl;
+
+        resultsInfo.textContent = `Showing ${data.results.length} of ${data.count.toLocaleString()} volumes`;
+        renderBooks(data.results);
+      } catch (err) {
+        resultsInfo.textContent = 'Unable to load live catalog.';
+        booksGrid.innerHTML = '<div class="loader">Could not connect to catalog server.</div>';
+      }
+    }
+
+    function renderBooks(books) {
+      if (!books.length) {
+        booksGrid.innerHTML = '<div class="loader">No volumes matched your search criteria. Try a broader term.</div>';
+        return;
+      }
+
+      booksGrid.innerHTML = books.map(book => {
+        const author = book.authors && book.authors.length
+          ? book.authors.map(a => a.name).join(', ')
+          : 'Unknown Author';
+        const subject = (book.subjects && book.subjects[0]) || 'General Archive';
+        const cover = book.formats['image/jpeg'] || '';
+        const readUrl = book.formats['text/html'] || `https://www.gutenberg.org/ebooks/${book.id}`;
+        const isSaved = shelf.some(item => item.id === book.id);
+
+        return `
+          <article class="book-card">
+            <div class="book-top">
+              ${cover
+                ? `<img src="${cover}" alt="${escapeHtml(book.title)}" class="book-cover" loading="lazy" />`
+                : `<div class="book-cover" style="display:grid;place-items:center;font-family:var(--font-serif);color:var(--accent);font-size:1.4rem;">L</div>`
+              }
+              <div class="book-meta">
+                <span class="book-subject">${escapeHtml(subject)}</span>
+                <h3 class="book-title" title="${escapeHtml(book.title)}">${escapeHtml(book.title)}</h3>
+                <div class="book-author">${escapeHtml(author)}</div>
+                <div class="book-downloads">${book.download_count.toLocaleString()} downloads • #${book.id}</div>
+              </div>
+            </div>
+            <div class="book-actions">
+              <a href="${readUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Read Online</a>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm ${isSaved ? 'btn-borrowed' : ''}"
+                onclick='toggleShelf(${JSON.stringify({ id: book.id, title: book.title, author, readUrl }).replace(/'/g, "&#39;")})'>
+                ${isSaved ? '✓ On Shelf' : '+ Add to Shelf'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleShelf(book) {
+      const exists = shelf.findIndex(item => item.id === book.id);
+      if (exists > -1) {
+        shelf.splice(exists, 1);
+      } else {
+        shelf.push(book);
+      }
+      localStorage.setItem('libra_shelf', JSON.stringify(shelf));
+      updateShelfUI();
+      fetchBooks(currentUrl);
+    }
+
+    function updateShelfUI() {
+      shelfCount.textContent = shelf.length;
+      if (!shelf.length) {
+        shelfItems.innerHTML = '<p style="color: var(--text-secondary); font-size: 0.9rem;">Your reading shelf is empty. Add volumes from the catalog to save them here.</p>';
+        return;
+      }
+
+      shelfItems.innerHTML = shelf.map(item => `
+        <div class="shelf-item">
+          <div>
+            <strong style="font-family: var(--font-serif); display: block;">${escapeHtml(item.title)}</strong>
+            <span style="font-size: 0.8rem; color: var(--text-secondary);">${escapeHtml(item.author)}</span>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <a href="${item.readUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Read</a>
+            <button class="btn btn-outline btn-sm" onclick="removeFromShelf(${item.id})">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function removeFromShelf(id) {
+      shelf = shelf.filter(item => item.id !== id);
+      localStorage.setItem('libra_shelf', JSON.stringify(shelf));
+      updateShelfUI();
+      fetchBooks(currentUrl);
+    }
+
+    function quickSearch(term) {
+      searchInput.value = term;
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+      currentUrl = buildQueryUrl();
+      fetchBooks(currentUrl);
+    }
+
+    function toggleRsvp(btn) {
+      const reserved = btn.classList.toggle('btn-borrowed');
+      btn.textContent = reserved ? '✓ Seat Reserved' : 'RSVP Seat';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Event Listeners
+    document.getElementById('catalog-search-form').addEventListener('submit', e => {
+      e.preventDefault();
+      currentUrl = buildQueryUrl();
+      fetchBooks(currentUrl);
+    });
+
+    document.getElementById('nav-search-form').addEventListener('submit', e => {
+      e.preventDefault();
+      quickSearch(document.getElementById('nav-search-input').value);
+    });
+
+    document.querySelectorAll('#topic-pills .pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#topic-pills .pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        currentUrl = buildQueryUrl();
+        fetchBooks(currentUrl);
+      });
+    });
+
+    sortSelect.addEventListener('change', () => {
+      currentUrl = buildQueryUrl();
+      fetchBooks(currentUrl);
+    });
+
+    langSelect.addEventListener('change', () => {
+      currentUrl = buildQueryUrl();
+      fetchBooks(currentUrl);
+    });
+
+    document.getElementById('reset-filters').addEventListener('click', () => {
+      searchInput.value = '';
+      sortSelect.value = 'popular';
+      langSelect.value = 'en';
+      document.querySelectorAll('#topic-pills .pill').forEach(p => p.classList.remove('active'));
+      document.querySelector('#topic-pills .pill[data-topic=""]').classList.add('active');
+      currentUrl = buildQueryUrl();
+      fetchBooks(currentUrl);
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (prevUrl) {
+        currentUrl = prevUrl;
+        fetchBooks(currentUrl);
+        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (nextUrl) {
+        currentUrl = nextUrl;
+        fetchBooks(currentUrl);
+        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('open-shelf-nav').addEventListener('click', () => shelfModal.classList.add('open'));
+    document.getElementById('open-shelf-hero').addEventListener('click', () => shelfModal.classList.add('open'));
+    document.getElementById('close-shelf').addEventListener('click', () => shelfModal.classList.remove('open'));
+    shelfModal.addEventListener('click', e => {
+      if (e.target === shelfModal) shelfModal.classList.remove('open');
+    });
+
+    // Initialize
+    updateShelfUI();
+    fetchBooks(currentUrl);
+  </script>
+</body>
+</html>
